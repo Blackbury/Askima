@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aşkıma Özel Sayfa</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); /* Hafif pembe degrade arka plan */
+    color: #fff;
+    font-family: 'Poppins', sans-serif; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+    position: relative;
+    padding: 30px 10px; 
+  }
+
+  /* Emoji Konumlandırması */
+  .corner-emoji {
+    position: fixed;
+    font-size: 3rem;
+    z-index: 2;
+    opacity: 0.9;
+    animation: pulse 2s infinite;
+  }
+  .top-left { top: 20px; left: 20px; }
+  .top-right { top: 20px; right: 20px; }
+  .bottom-left { bottom: 20px; left: 20px; }
+  .bottom-right { bottom: 20px; right: 20px; }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+
+  /* Kalp Yağmuru Stilleri */
+  .hearts-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; 
+    pointer-events: none; 
+  }
+
+  .heart-drop {
+    position: absolute;
+    background-color: #ff69b4; 
+    transform: rotate(-45deg);
+    opacity: 0.8;
+    animation: fall-heart linear infinite;
+    z-index: 0;
+  }
+
+  .heart-drop::before,
+  .heart-drop::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #ff69b4; 
+    border-radius: 50%;
+  }
+
+  .heart-drop::before {
+    top: -50%;
+    left: 0;
+  }
+
+  .heart-drop::after {
+    top: 0;
+    left: 50%;
+  }
+
+  @keyframes fall-heart {
+    0% { transform: translateY(-100px) rotate(-45deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(-45deg); opacity: 0; }
+  }
+  
+  .content-wrapper {
+    position: relative;
+    z-index: 1; 
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 30px 20px; 
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 350px; 
+    backdrop-filter: blur(5px); 
+    margin: auto;
+  }
+
+  .image-grid {
+    display: flex;
+    gap: 10px; 
+    margin-bottom: 25px;
+    justify-content: center;
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+  }
+
+  .image-item {
+    width: 100px; 
+    height: 150px; 
+    flex-shrink: 0; 
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.7);
+  }
+
+  .image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main-message {
+    font-family: 'Pacifico', cursive; /* EL YAZISI FONTU */
+    font-size: 1.8rem; 
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: none; 
+    line-height: 1.2;
+    animation: text-appear 2s ease-out forwards;
+    opacity: 0;
+    animation-delay: 1s;
+    color: #F7E5D5; /* YAZI RENGİ ESKİSİ GİBİ */
+  }
+  
+  .sub-message {
+    font-family: 'Poppins', sans-serif; /* NORMAL FONT */
+    font-size: 1rem; 
+    font-weight: 600;
+    margin-top: 15px;
+    text-shadow: 0 0 8px rgba(255, 100, 150, 0.7); /* PEMBE PARLAK GÖLGE */
+    animation: text-appear 2s ease-out forwards;
+    opacity: 0;
+    animation-delay: 2s;
+    color: #FFDDEE; /* AÇIK PEMBE YAZI RENGİ */
+  }
+
+  @keyframes text-appear {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobil cihazlar için ek düzenleme */
+  @media (max-width: 768px) {
+    body {
+        overflow-y: auto; 
+    }
+    .corner-emoji {
+      font-size: 2rem;
+    }
+    .content-wrapper {
+        max-width: 95%; 
+        padding: 20px 10px;
+        margin-top: 5vh; 
+        margin-bottom: 5vh;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="hearts-rain"></div> 
+
+  <div class="corner-emoji top-left">🐣</div>
+  <div class="corner-emoji top-right">🐠</div>
+  <div class="corner-emoji bottom-left">🐠</div>
+  <div class="corner-emoji bottom-right">🐣</div>
+  
+<div class="content-wrapper">
+    <div class="image-grid">
+      <div class="image-item"><img src="https://i.ibb.co/C3gn1x0t/MG-20251114-212522-520.jpg" alt="Aşkım fotoğraf 1"></div>
+      
+      <div class="image-item"><img src="https://i.ibb.co/C35ww8d3/MG-20251029-191014-304.jpg" alt="Aşkım fotoğraf 2"></div>
+      
+      <div class="image-item"><img src="https://i.ibb.co/JWKvWj08/MG-20251029-183503-022.jpg" alt="Aşkım fotoğraf 3"></div>
+    </div>
+
+    <div class="main-message">
+      Birdaha Yaşanmayacak Aşkım 🥹<br>
+      Seni Seviyorum Çok Özür dilerimm 🩷
+    </div>
+
+    <div class="sub-message">
+      HAYATIMIN EN BÜYÜK ŞANSISIN,İYİ Kİ VARSIN CİVCİVİMM 🫶
+    </div>
+  </div>
+
+  <script>
+    const heartsRain = document.querySelector('.hearts-rain');
+
+    function createHeartDrop() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-drop');
+      heart.style.width = Math.random() * 20 + 10 + 'px'; 
+      heart.style.height = heart.style.width;
+      heart.style.left = Math.random() * 100 + 'vw'; 
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's'; 
+      heart.style.animationDelay = Math.random() * 2 + 's'; 
+      heartsRain.appendChild(heart);
+
+      heart.addEventListener('animationend', () => {
+        heart.remove();
+      });
+    }
+
+    // HER 100 milisaniyede bir yeni kalp oluştur (Çok Yüksek, ama stabil ayar)
+    setInterval(createHeartDrop, 100);
+
+    // Başlangıçta birkaç kalp birden düşsün
+    for (let i = 0; i < 10; i++) {
+      createHeartDrop();
+    }
+  </script>
+</body>
+</html>
+
