@@ -135,11 +135,11 @@
     animation: text-appear 2s ease-out forwards;
     opacity: 0;
     animation-delay: 1s;
-    color: #F7E5D5; /* YAZI RENGİ ESKİSİ GİBİ */
+    color: #F7E5D5; /* AÇIK KAHVE/BEJ RENK TONU */
   }
   
   .sub-message {
-    font-family: 'Poppins', sans-serif; /* NORMAL FONT */
+    font-family: 'Poppins', sans-serif; 
     font-size: 1rem; 
     font-weight: 600;
     margin-top: 15px;
@@ -173,7 +173,20 @@
 </style>
 </head>
 <body>
-  <div class="hearts-rain"></div> 
+<audio id="background-music" loop autoplay>
+    <source src="muzik.mp3" type="audio/mpeg">
+    Tarayıcınız ses çalmayı desteklemiyor.
+</audio>
+<script>
+    // Mobil cihazlarda otomatik başlatma sorununu çözmek için eklenen JS kodu
+    document.addEventListener('touchstart', function() {
+        var music = document.getElementById('background-music');
+        if (music.paused) {
+            music.play();
+        }
+    });
+</script>
+<div class="hearts-rain"></div> 
 
   <div class="corner-emoji top-left">🐣</div>
   <div class="corner-emoji top-right">🐠</div>
@@ -228,3 +241,4 @@
 </body>
 </html>
 
+  
